@@ -2,38 +2,60 @@ Welcome to the IrcDotNet wiki!
 
 The source code samples folder contains examples of how to use IrcDotNet.
 
-Here is an example usage based on the Standard Irc Client.
+Here is another example usage based on the Standard Irc Client and WPF. 
 
-`using IrcDotNet;
+It was intended as a quick test of IrcDotNet and not an example of good coding practice.
 
+`
+
+<Window x:Class="IrcDotNetTest.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IrcDotNetTest"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" Closing="Window_Closing">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left" Orientation="Horizontal" >
+            <Button Click="ConnectButton_Click" Width="30" Height="30" VerticalAlignment="Center" >
+                <TextBlock Text="Connect" />
+            </Button>
+            <Button Click="DisconnectButton_Click" Width="30" Height="30" VerticalAlignment="Center" >
+                <TextBlock Text="Disconnect" />
+            </Button>
+            <Button Click="JoinButton_Click" Width="30" Height="30" VerticalAlignment="Center" >
+                <TextBlock Text="Join" />
+            </Button>
+            <Button Click="LeaveButton_Click" Width="30" Height="30" VerticalAlignment="Center" >
+                <TextBlock Text="Part" />
+            </Button>
+        </StackPanel>
+        <TextBox Name="tbMultiLine" TextWrapping="Wrap"  AcceptsReturn="True"  VerticalScrollBarVisibility="Visible"/>
+
+    </DockPanel>
+</Window>
+
+`
+
+The code behind.
+
+`
+using IrcDotNet;
 using System;
-
 using System.Collections.Generic;
-
 using System.Linq;
-
 using System.Text;
-
 using System.Threading.Tasks;
-
 using System.Windows;
-
 using System.Windows.Controls;
-
 using System.Windows.Data;
-
 using System.Windows.Documents;
-
 using System.Windows.Input;
-
 using System.Windows.Media;
-
 using System.Windows.Media.Imaging;
-
 using System.Windows.Navigation;
-
 using System.Windows.Shapes;
-
 using System.Windows.Threading;
 
 
