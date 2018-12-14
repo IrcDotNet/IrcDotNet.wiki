@@ -1,8 +1,8 @@
 Welcome to the IrcDotNet wiki!
 
-The source code contains examples of how to use IrcDotNet.
+The source code samples folder contains examples of how to use IrcDotNet.
 
-Here is an example usage based on the Simple Irc Client.
+Here is an example usage based on the Standard Irc Client.
 
 `using IrcDotNet;
 using System;
@@ -54,7 +54,7 @@ namespace IrcDotNetBot
         {
             if (ircClient1 != null)
             {
-                ircClient1.Channels.Join("#IrcWorld");
+                ircClient1.Channels.Join("#MyChannel");
             }
         }
 
@@ -62,7 +62,7 @@ namespace IrcDotNetBot
         {
             if (ircClient1 != null)
             {
-                ircClient1.Channels.Leave("#IrcWorld");
+                ircClient1.Channels.Leave("#MyChannel");
             }
         }
 
@@ -107,10 +107,10 @@ namespace IrcDotNetBot
             ircClient1.WhoWasReplyReceived += ircClient1_WhoWasReplyReceived;
             ircClient1.ChannelListReceived += ircClient1_ChannelListReceived;
 
-            ircClient1.Connect("irc.freenode.net", 8000, false, user);
+            ircClient1.Connect("irc.freenode.net", 6667, false, user);
         }
 
-        #region IRC Client 1 Event Handlers
+      #region IRC Client 1 Event Handlers
 
         private void ircClient1_Connected(object sender, EventArgs e)
         {
@@ -348,12 +348,7 @@ namespace IrcDotNetBot
             Dispatcher.Invoke(DispatcherPriority.Normal, new Action(() => tbMultiLine.Text = sb.ToString()));
         }
 
-
-
-
         #endregion
-
-
     }
 }
 `
